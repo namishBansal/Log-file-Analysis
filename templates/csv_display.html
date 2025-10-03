@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>CSV display</title>
+    <script>
+        const csv_data = {{csv_content|tojson}};
+    </script>
+    <script src="{{ url_for('static', filename='csv_display.js') }}"></script>
+    <link rel="stylesheet" href="{{url_for('static', filename='styles.css')}}">
+</head>
+<body>
+    <h1 style="font-family: fantasy; font-weight: 50; font-size: 120px;">CSV file display</h1>
+    <nav class="navigation">
+    <ul class="navigation">
+        <li><a href="{{ url_for('graphs') }}" style="text-decoration: none; font-weight: 300; color: black;">To visualize the given data as graphs and plots, click this link</a></li>
+    </ul>
+    </nav>
+    <br>
+    <form action="/filter_for_csv" method="post">
+        <h2>If you want to download .csv file between two specific timestamps, please specify the same below :</h2>
+        <label for="start">Enter starting time</label>
+        <input type="datetime-local" step="1" id="start" name="start">
+        <br>
+        <label for="end">Enter ending time</label>
+        <input type="datetime-local" step="1" id="end" name="end">
+        <br>
+        <br>
+        <button type="submit" id="range">Download csv file for this range</button>
+    </form>
+    <br>
+    <br>
+    <form action="/download">
+        <button type="submit" id="download_btn">Download full-range csv file</button>
+    </form>
+    <br>
+    <br>
+    <br>
+    <h2>To sort or filter your data based on some parameter, click on the desired parameter and select the desired option</h2>
+    <br><br><br>
+    <form id="eventid_form" style="display: none;" action="/filter_id" method="post">
+        <h2>Select desired event-id(s)</h2>
+        <label for="E1">E1</label>
+        <input type="checkbox" id="E1" name="E1" value="E1">
+        <label for="E2">E2</label>
+        <input type="checkbox" id="E2" name="E2" value="E2">
+        <label for="E3">E3</label>
+        <input type="checkbox" id="E3" name="E3" value="E3">
+        <label for="E4">E4</label>
+        <input type="checkbox" id="E4" name="E4" value="E4">
+        <label for="E5">E5</label>
+        <input type="checkbox" id="E5" name="E5" value="E5">
+        <label for="E6">E6</label>
+        <input type="checkbox" id="E6" name="E6" value="E6">
+        <button type="submit" id="id_btn">Submit</button>
+    </form>
+    <br>
+    <br>
+    <br>
+    <form id="dropdownForm" method="POST" action="/sort">
+        <input type="hidden" name="sort" id="formSort">
+        <input type="hidden" name="col" id="formCol">
+        <input type="hidden" name="order" id="formOrder">
+    </form>
+    <div id="table"></div>
+
+</body>
+</html>
+

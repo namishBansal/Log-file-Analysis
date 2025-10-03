@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="{{url_for('static', filename='styles.css')}}">
+    <script src="{{url_for('static', filename='graphs_plots.js')}}"></script>
+    <title>Some graphs and plots</title>
+</head>
+<body>
+    <form action="/filter_for_graphs" method="post">
+        <h2>If you want graphs between two specific timestamps, please specify the same below :</h2>
+        <label for="start">Enter starting time</label>
+        <input type="datetime-local" step="1" id="start" name="start">
+        <br>
+        <label for="end">Enter ending time</label>
+        <input type="datetime-local" step="1" id="end" name="end">
+        <br>
+        <br>
+        <button type="submit" id="range">Enter</button>
+    </form>
+
+    <div id="null">
+        <p>To write and execute your own python code for graphs, click on the button below</p>
+        <button id="editor" type="submit" style="float: right;" onclick="showEditor();">Python Code Editor</button>
+    </div>
+
+    <form method="post" id="pythoncode" style="display: none;" action="/python">
+        <div class="editor-container">
+            <img src="{{ url_for('static', filename='variables.png') }}" width="20%">
+            <textarea id="python_code" name="python_code" class="code-editor" rows="10" cols="70" placeholder="Write your python code here ..."></textarea>
+        </div>
+        <br>
+        <button type="submit" id="python_run">Run</button>
+    </form>
+
+    <div id="user_graph" style="display: block;">
+    </div>
+
+    <div id="user_error" style="display: block;">
+        <br><span id="error" style="color: aliceblue; font-size: 18px; background-color: black;"></span>
+    </div>
+
+    <br>
+    <br>
+    <br>
+
+    <h1>Events logged with time graph</h1>
+    <form action="/graph1">
+        <button type="submit" id="download_btn">Download this graph</button>
+    </form>
+    <br>
+    <br>
+    <img src="{{ url_for('static', filename='graph1.png')}}">
+
+    <br>
+    <br>
+    <br>
+
+    <h1>Level state distribution pie chart</h1>
+    <form action="/graph2">
+        <button type="submit" id="download_btn">Download this plot</button>
+    </form>
+    <br>
+    <br>
+    <img src="{{ url_for('static', filename='graph2.png')}}" alt="pie chart not generated">
+
+    <br>
+    <br>
+    <br>
+
+    <h1>Event code distribution bar graph</h1>
+    <form action="/graph3">
+        <button type="submit" id="download_btn">Download this graph</button>
+    </form>
+    <br>
+    <br>
+    <img src="{{ url_for('static', filename='graph3.png')}}">
+
+    <script>
+        window.onload = function(){
+            let err = "{{ error }}";
+            let src = "{{ img_src }}";
+        
+            if (err){
+                document.getElementById("error").innerText = err;
+                document.getElementById("user_error").style.display = "block";
+                document.getElementById("user_graph").style.display = "none";
+            } else if (src){
+                document.getElementById("user_graph").innerHTML = `<img src="${src}">`;
+                document.getElementById("user_error").style.display = "none";
+                document.getElementById("user_graph").style.display = "block";
+                }
+        }
+    </script>
+
+</body>
+</html>

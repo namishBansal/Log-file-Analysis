@@ -1,0 +1,113 @@
+body {
+    background-image: url("background.avif");
+    height: 100%;
+    margin: 0;
+    color: white;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    color: #fff;
+    align-items: center;
+    text-align: center;
+}
+
+.navigation {
+    background-color: lightgray;
+    text-align: left;
+    list-style-type: none;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 20px;
+    font-weight: 200;
+    text-decoration: none;
+}
+
+#download_btn {
+    float: right;
+}
+
+table {
+    margin: auto;
+    background-color: lightgray;
+    color: black;
+    text-align: center;
+    width: 90%;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: white;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+    z-index: 1;
+    border-radius: 4px;
+  }
+
+.dropdown-content:hover {
+    cursor: pointer;
+}
+  
+.header {
+    font-size: 40px;
+}
+
+.header:hover {
+    cursor: pointer;
+}
+
+.code-editor {
+    width: 50%;
+    height: 400px;
+    background-color: #1e1e2f; /* Dark theme */
+    color: #dcdcdc;
+    font-family: 'Fira Code', 'Courier New', monospace;
+    font-size: 15px;
+    line-height: 1.5;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    resize: vertical;
+    outline: none;
+    caret-color: #ffcc00;
+    white-space: pre;
+    overflow-x: auto;
+  }
+
+.hidden {
+    display: none;
+}
+
+.editor-container {
+    display: flex;
+    gap: 70px; /* space between image and textarea */
+    align-items: flex-start; /* aligns top edges */
+    margin-bottom: 1rem;
+}
+
+.editor-container img {
+    max-width: 100%;
+    height: auto;
+}
+
+.code-editor {
+    font-family: monospace;
+    border: 1px solid #ccc;
+    padding: 10px;
+    resize: vertical;
+    width: 70%;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.output-box {
+    background: #121212;
+    padding: 15px;
+    border-radius: 8px;
+    white-space: pre-wrap;
+    margin-top: 20px;
+    border: 1px solid #444;
+}

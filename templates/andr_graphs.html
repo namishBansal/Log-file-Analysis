@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="{{url_for('static', filename='styles.css')}}">
+    <title>Some graphs and plots</title>
+</head>
+<body>
+    <h1>Event component distribution graph</h1>
+    <form action="/graph1_downl">
+        <button type="submit" id="download_btn">Download this graph</button>
+    </form>
+    <br>
+    <br>
+    <img src="{{ url_for('static', filename='andr_g1.png')}}">
+
+    <br>
+    <br>
+    <br>
+
+    <h1>Traffic trends graph</h1>
+    <form action="/graph2_downl">
+        <button type="submit" id="download_btn">Download this plot</button>
+    </form>
+    <br>
+    <br>
+    <img src="{{ url_for('static', filename='andr_g2.png')}}">
+
+    <br>
+    <br>
+    <br>
+
+    <h1>Level breakdown</h1>
+    <form action="/graph3_downl">
+        <button type="submit" id="download_btn">Download this graph</button>
+    </form>
+    <br>
+    <br>
+    <img src="{{ url_for('static', filename='andr_g3.png')}}">
+
+</body>
+</html>

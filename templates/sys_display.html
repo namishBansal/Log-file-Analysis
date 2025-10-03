@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>CSV display</title>
+    <script>
+        const csv_data = {{sys_csv_content|tojson}};
+    </script>
+    <script src="{{ url_for('static', filename='sys_csv_display.js') }}"></script>
+    <link rel="stylesheet" href="{{url_for('static', filename='styles.css')}}">
+</head>
+<body>
+    <h1 style="font-family: fantasy; font-weight: 50; font-size: 120px;">CSV file display</h1>
+    <nav class="navigation">
+    <ul class="navigation">
+        <li><a href="{{ url_for('graphs_sys') }}" style="text-decoration: none; font-weight: 300; color: black;">To visualize the given data as graphs and plots, click this link</a></li>
+    </ul>
+    </nav>
+    <br>
+    <br>
+    <br>
+    <form action="/download_sys">
+        <button type="submit" id="download_btn">Download full-range csv file</button>
+    </form>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <div id="table"></div>
+
+</body>
+</html>
+
